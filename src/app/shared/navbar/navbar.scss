@@ -1,0 +1,52 @@
+.navbar {
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 1rem 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-brand {
+  .brand-text {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #2563eb;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+.nav-right {
+  .nav-logo {
+    height: 50px;
+    width: 50px;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .nav-brand .brand-text {
+    font-size: 1.5rem;
+  }
+  
+  .nav-right .nav-logo {
+    height: 50px;
+    width: 45px;
+  }
+}

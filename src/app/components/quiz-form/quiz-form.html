@@ -1,0 +1,123 @@
+<div class="quiz-form-container">
+  <div class="form-wrapper">
+    <!-- Header -->
+    <div class="form-header">
+      <button class="back-btn" (click)="goBack()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to Home
+      </button>
+      <h1 class="form-title">Quiz Report Generation</h1>
+      <p class="form-subtitle">Fill in the details below to generate your quiz report</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="quizForm" (ngSubmit)="generateReport()" class="quiz-form">
+      <!-- Quiz Date -->
+      <div class="form-group">
+        <label for="quizDate" class="form-label">Quiz Date *</label>
+        <input 
+          type="date" 
+          id="quizDate" 
+          formControlName="quizDate"
+          class="form-input"
+          [class.error]="getFieldError('quizDate')"
+        />
+        <div class="error-message" *ngIf="getFieldError('quizDate')">
+          {{ getFieldError('quizDate') }}
+        </div>
+      </div>
+
+      <!-- Quiz Code -->
+      <div class="form-group">
+        <label for="quizCode" class="form-label">Quiz Code *</label>
+        <input 
+          type="text" 
+          id="quizCode" 
+          formControlName="quizCode"
+          class="form-input"
+          placeholder="Enter quiz code"
+          [class.error]="getFieldError('quizCode')"
+        />
+        <div class="error-message" *ngIf="getFieldError('quizCode')">
+          {{ getFieldError('quizCode') }}
+        </div>
+      </div>
+
+      <!-- Quiz Name -->
+      <div class="form-group">
+        <label for="quizName" class="form-label">Quiz Name</label>
+        <input 
+          type="text" 
+          id="quizName" 
+          formControlName="quizName"
+          class="form-input"
+          placeholder="Enter quiz name (optional)"
+          [class.error]="getFieldError('quizName')"
+        />
+        <div class="error-message" *ngIf="getFieldError('quizName')">
+          {{ getFieldError('quizName') }}
+        </div>
+      </div>
+
+      <!-- Total Marks -->
+      <div class="form-group">
+        <label for="totalMarks" class="form-label">Total Marks *</label>
+        <input 
+          type="number" 
+          id="totalMarks" 
+          formControlName="totalMarks"
+          class="form-input"
+          placeholder="Enter total marks"
+          min="1"
+          [class.error]="getFieldError('totalMarks')"
+        />
+        <div class="error-message" *ngIf="getFieldError('totalMarks')">
+          {{ getFieldError('totalMarks') }}
+        </div>
+      </div>
+
+      <!-- Names to Reject -->
+      <div class="form-group">
+        <label for="nameToReject" class="form-label">Names to Reject</label>
+        <input 
+          type="text" 
+          id="nameToReject" 
+          formControlName="nameToReject"
+          class="form-input"
+          placeholder="Enter names separated by commas (e.g., Admin, Test User, John Doe)"
+          [class.error]="getFieldError('nameToReject')"
+        />
+        <div class="error-message" *ngIf="getFieldError('nameToReject')">
+          {{ getFieldError('nameToReject') }}
+        </div>
+        <div class="help-text">Optional. Enter participant names separated by commas to exclude them from the report.</div>
+      </div>
+
+      <!-- Generate Report Button -->
+      <button 
+        type="submit" 
+        class="submit-btn"
+        [disabled]="isLoading"
+        [class.loading]="isLoading"
+      >
+        <span *ngIf="!isLoading">
+          Generate Report
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M21 15V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span *ngIf="isLoading" class="loading-content">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="spinning">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" stroke-dasharray="31.416" stroke-dashoffset="31.416" opacity="0.3"/>
+            <path d="M12 2A10 10 0 0 1 22 12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          Generating...
+        </span>
+      </button>
+    </form>
+  </div>
+</div>

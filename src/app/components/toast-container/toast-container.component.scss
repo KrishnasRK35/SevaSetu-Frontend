@@ -1,0 +1,264 @@
+.toast-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+  max-width: 90vw;
+  width: 480px;
+}
+
+.toast {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  pointer-events: auto;
+  animation: toastSlideIn 0.3s ease-out;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.toast-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 12px 20px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.toast-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.toast-title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+  
+  &:hover {
+    background: rgba(0, 0, 0, 0.1);
+  }
+  
+  svg {
+    opacity: 0.6;
+  }
+}
+
+.toast-body {
+  padding: 0 20px 16px 20px;
+}
+
+.toast-message {
+  margin: 0 0 8px 0;
+  line-height: 1.5;
+  color: #374151;
+}
+
+.toast-details {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #6b7280;
+  
+  strong {
+    color: #374151;
+  }
+}
+
+.toast-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  
+  .hint-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+}
+
+// Toast Type Variants
+.toast-success {
+  border-left: 4px solid #10b981;
+  
+  .toast-icon {
+    background: #ecfdf5;
+    color: #10b981;
+  }
+  
+  .toast-title {
+    color: #065f46;
+  }
+  
+  .toast-hint {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    color: #166534;
+    
+    .hint-icon {
+      color: #059669;
+    }
+  }
+}
+
+.toast-error {
+  border-left: 4px solid #ef4444;
+  
+  .toast-icon {
+    background: #fef2f2;
+    color: #ef4444;
+  }
+  
+  .toast-title {
+    color: #7f1d1d;
+  }
+  
+  .toast-hint {
+    background: #fef7cd;
+    border: 1px solid #fbbf24;
+    color: #92400e;
+    
+    .hint-icon {
+      color: #d97706;
+    }
+  }
+}
+
+.toast-warning {
+  border-left: 4px solid #f59e0b;
+  
+  .toast-icon {
+    background: #fffbeb;
+    color: #f59e0b;
+  }
+  
+  .toast-title {
+    color: #92400e;
+  }
+  
+  .toast-hint {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    
+    .hint-icon {
+      color: #d97706;
+    }
+  }
+}
+
+.toast-info {
+  border-left: 4px solid #3b82f6;
+  
+  .toast-icon {
+    background: #eff6ff;
+    color: #3b82f6;
+  }
+  
+  .toast-title {
+    color: #1e3a8a;
+  }
+  
+  .toast-hint {
+    background: #f0f9ff;
+    border: 1px solid #93c5fd;
+    color: #1e40af;
+    
+    .hint-icon {
+      color: #2563eb;
+    }
+  }
+}
+
+// Animations
+@keyframes toastSlideIn {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// Responsive Design
+@media (max-width: 640px) {
+  .toast-container {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    transform: none;
+    width: auto;
+    max-width: none;
+  }
+  
+  .toast-header {
+    padding: 12px 16px 8px 16px;
+  }
+  
+  .toast-body {
+    padding: 0 16px 12px 16px;
+  }
+  
+  .toast-title {
+    font-size: 15px;
+  }
+  
+  .toast-message {
+    font-size: 14px;
+  }
+}
+
+// Dark mode support (if needed in future)
+@media (prefers-color-scheme: dark) {
+  .toast {
+    background: #1f2937;
+    border-color: #374151;
+    color: #f9fafb;
+  }
+  
+  .toast-header {
+    border-color: #374151;
+  }
+  
+  .toast-message {
+    color: #d1d5db;
+  }
+  
+  .toast-details {
+    color: #9ca3af;
+    
+    strong {
+      color: #e5e7eb;
+    }
+  }
+}
